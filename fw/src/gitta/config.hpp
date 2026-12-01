@@ -6,11 +6,13 @@
 #include <stdint.h>
 
 #include <FastLED.h>
+#include <driver/gpio.h>
 
 // LED chain: 6 WS2801 LEDs, 2 columns of 3 rows.
 // Chain: left column down, right column up.
 static constexpr int LED_DATA_PIN = 19;   // Header "DI"
 static constexpr int LED_CLOCK_PIN = 18;  // Header "CI"
+static constexpr gpio_drive_cap_t LED_DRIVE = GPIO_DRIVE_CAP_2;  // ESP32 default, see ledout.cpp
 static constexpr int LED_COLS = 2;        // Columns
 static constexpr int LED_ROWS = 3;        // Rows
 static constexpr int LED_NUM = (LED_COLS * LED_ROWS);  // Job LEDs

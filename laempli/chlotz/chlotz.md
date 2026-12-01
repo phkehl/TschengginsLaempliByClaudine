@@ -6,6 +6,11 @@
 
 ![chlotz3](chlotz3.jpg)
 
+![TschengginsLämpli-chlotz](TschengginsLämpli-chlotz.jpg)
+
+[TschengginsLämpli-chlotz.3mf](TschengginsLämpli-chlotz.3mf)
+[TschengginsLämpli-chlotz.step](TschengginsLämpli-chlotz.step)
+
 ESP32 "Cheap Yellow Display" (CYD) board with display and touch, and 12 WS2801 LEDs in a 3D printed enclosure.
 Firmware `laempli-chlotz`, sources `fw/src/chlotz/`, `fw/src/ledchain/` and `fw/src/common/`, configuration
 `fw/src/chlotz/config.hpp`. The functions of all devices (jobs, serial shell, WiFi, backend, OTA) are in
@@ -50,6 +55,11 @@ Wiring, using the CN1 connector (JST 1.25 mm, 4 pins, "temp humidity interface")
 
 Connect the CYD to the input end of the chain (DI/CI side). Do not use P3 GPIO21 (it controls the display backlight)
 or GPIO35 (input only).
+
+Signals: the firmware bit-bangs the WS2801 at about 1 MHz (FastLED). GPIO27 and GPIO22 use the lowest drive strength
+(`LED_DRIVE`, about 5 mA instead of 20 mA). The slower edges lower crosstalk and ringing on the wire to the first LED.
+The LED chips drive the wires between the LEDs. Hardware SPI is not possible: FastLED uses fixed pins (SD card slot),
+and the display (HSPI) and the touch (VSPI) use both free SPI buses.
 
 ### 3.3 V supply and current limit
 

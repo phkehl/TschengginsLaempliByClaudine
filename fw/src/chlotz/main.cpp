@@ -45,13 +45,16 @@ bool soundFxPlay()
 void setup()
 {
     Serial.begin(115200);
-    Serial.printf("WS2801: %d LEDs, data %d, clock %d, max %d mA\r\n", LED_NUM, LED_DATA_PIN, LED_CLOCK_PIN,
-        LED_MAX_MA);
 
     settingsInit();
     chlotzSettingsInit();
     displayInit();
     ledOutInit();
+    // Drive strength: read back from the pin
+    gpio_drive_cap_t drive = GPIO_DRIVE_CAP_DEFAULT;
+    gpio_get_drive_capability((gpio_num_t)LED_CLOCK_PIN, &drive);
+    Serial.printf("WS2801: %d LEDs, data %d, clock %d, drive %d, max %d mA\r\n", LED_NUM, LED_DATA_PIN,
+        LED_CLOCK_PIN, (int)drive, LED_MAX_MA);
 
     wifiInit();
     backendInit();

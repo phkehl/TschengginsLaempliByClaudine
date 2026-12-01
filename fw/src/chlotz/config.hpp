@@ -6,10 +6,12 @@
 #include <stdint.h>
 
 #include <FastLED.h>
+#include <driver/gpio.h>
 
 // LED chain wiring (CYD CN1 connector)
 static constexpr int LED_DATA_PIN = 27;   // CN1 pin 2, yellow wire
 static constexpr int LED_CLOCK_PIN = 22;  // CN1 pin 3, green wire
+static constexpr gpio_drive_cap_t LED_DRIVE = GPIO_DRIVE_CAP_0;  // Weakest, less crosstalk, see ledout.cpp
 static constexpr int LED_NUM = 12;        // Number of LED pixels
 static constexpr EOrder LED_ORDER = BRG;  // Colour order of the pixels
 static constexpr bool LED_REVERSE = false;     // Default: reverse LEDs, flip display (settings)

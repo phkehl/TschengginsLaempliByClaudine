@@ -6,11 +6,13 @@
 #include <stdint.h>
 
 #include <FastLED.h>
+#include <driver/gpio.h>
 
 // LED chain: WS2801 strip on USB VBUS (5 V). 4 rows of
 // 15 LEDs in zig-zag: rows 2 and 4 run backwards.
 static constexpr int LED_DATA_PIN = 23;   // D7, VSPI MOSI
 static constexpr int LED_CLOCK_PIN = 18;  // D5, VSPI SCK
+static constexpr gpio_drive_cap_t LED_DRIVE = GPIO_DRIVE_CAP_2;  // ESP32 default, see ledout.cpp
 static constexpr int LED_ROWS = 4;        // Rows (one project each)
 static constexpr int LED_ROW_LEN = 15;    // LEDs per row
 static constexpr int LED_NUM = (LED_ROWS * LED_ROW_LEN);  // Job LEDs

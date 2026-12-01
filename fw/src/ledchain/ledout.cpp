@@ -9,8 +9,15 @@
 //
 // Reverse LEDs (setting): each group of LED_REVERSE_LEN LEDs in the chain goes the other way. The groups stay in place.
 // All LEDs are one group on the Chlotz and the Chlötzli, each row is one group on the Stägge.
+//
+// Drive strength (ESP32 only, LED_DRIVE): a weak output gives slower edges on data and clock. This lowers crosstalk
+// and ringing on the wire to the first LED (the LED chips drive the other wires). Default ESP32 strength:
+// GPIO_DRIVE_CAP_2 (about 20 mA), lowest: GPIO_DRIVE_CAP_0 (about 5 mA).
 
 #include <Arduino.h>
+#if defined(ESP32)
+#  include <driver/gpio.h>
+#endif
 
 #include "config.hpp"
 #include "ledout.hpp"
@@ -58,6 +65,11 @@ void ledOutInit()
     // Lower clock helps long wires
     FastLED.addLeds<WS2801, LED_DATA_PIN, LED_CLOCK_PIN, LED_ORDER, DATA_RATE_MHZ(1)>(output, LED_NUM);
     FastLED.setDither(DISABLE_DITHER);
+#if defined(ESP32)
+    // After addLeds(): it configures the pins
+    gpio_set_drive_capability((gpio_num_t)LED_DATA_PIN, LED_DRIVE);
+    gpio_set_drive_capability((gpio_num_t)LED_CLOCK_PIN, LED_DRIVE);
+#endif
 }
 
 void ledOutShow(const CRGB* leds, const uint8_t scale, uint32_t& currentMa, uint8_t& usedScale)
